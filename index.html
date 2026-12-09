@@ -65,6 +65,7 @@
             height: 35px;
         }
 
+        /* --- NAVIGATION DESKTOP --- */
         nav ul {
             display: flex;
             list-style: none;
@@ -100,6 +101,26 @@
         .btn-nav:hover {
             background-color: #d97018;
             transform: translateY(-2px);
+        }
+
+        /* --- MENU BURGER (MOBILE) --- */
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+            z-index: 1001;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--blanc);
+            transition: var(--transition);
+        }
+
+        header.scrolled .menu-toggle span {
+            background-color: var(--bleu);
         }
 
         /* --- SECTION HERO (VIDÉO BACKGROUND) --- */
@@ -220,7 +241,7 @@
             font-size: 0.95rem;
         }
 
-        /* --- SECTIONS ALTERNÉES (INSPIRATION VENTION) --- */
+        /* --- SECTIONS ALTERNÉES --- */
         .section {
             padding: 120px 5%;
         }
@@ -289,7 +310,7 @@
             object-fit: cover;
         }
 
-        /* --- SECTION CIBLES (PERSONAS) --- */
+        /* --- SECTION CIBLES --- */
         .targets-section {
             background-color: var(--bleu);
             color: var(--blanc);
@@ -335,7 +356,7 @@
             font-size: 1rem;
         }
 
-        /* --- SECTION FORMULAIRE (LEAD MAGNET) --- */
+        /* --- SECTION FORMULAIRE --- */
         .contact-section {
             padding: 120px 5%;
             background-color: var(--gris-tres-clair);
@@ -403,23 +424,71 @@
             font-size: 0.9rem;
         }
 
-        /* --- RESPONSIVE --- */
+        /* =========================================
+           RESPONSIVE DESIGN (TABLETTES & MOBILES)
+           ========================================= */
+        
         @media (max-width: 992px) {
+            /* Header et Menu */
+            .menu-toggle { display: flex; }
+            
+            nav ul {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background-color: var(--blanc);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: right 0.4s ease;
+                box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+            }
+
+            nav ul.active {
+                right: 0;
+            }
+
+            nav a {
+                color: var(--bleu);
+                font-size: 1.2rem;
+            }
+
+            /* Si le menu est ouvert sur la page d'accueil (header transparent) */
+            header:not(.scrolled) nav a { color: var(--bleu); } 
+            
+            /* Sections */
             .container, .container.reverse {
                 flex-direction: column;
                 gap: 40px;
+                text-align: center;
             }
+
+            .text-content ul li {
+                padding-left: 0;
+            }
+            .text-content ul li::before {
+                display: none; /* On cache les flèches sur mobile pour centrer */
+            }
+
             .hero-content h1 { font-size: 3rem; }
+            
             .stats-container { grid-template-columns: repeat(2, 1fr); }
             .targets-grid { grid-template-columns: 1fr; }
-            nav ul { display: none; } /* Menu mobile simplifié */
-            header.scrolled nav ul { display: none; }
         }
+
         @media (max-width: 600px) {
             .hero-content h1 { font-size: 2.2rem; }
-            .stats-container { grid-template-columns: 1fr; }
-            .form-row { flex-direction: column; gap: 20px; }
+            .hero-content p { font-size: 1rem; }
+            .section { padding: 80px 5%; }
             .contact-container { padding: 30px; }
+            
+            .form-row { flex-direction: column; gap: 20px; }
+            
+            .stats-container { grid-template-columns: 1fr; gap: 20px; }
+            
+            .btn-primary { width: 100%; text-align: center; }
         }
     </style>
 </head>
@@ -430,7 +499,12 @@
         <div class="logo">
             <img src="logo.png" alt="LogiPack SAS">
         </div>
-        <nav>
+        <div class="menu-toggle" id="mobile-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav id="nav-menu">
             <ul>
                 <li><a href="#solution">La Solution</a></li>
                 <li><a href="#logiciel">Logiciel & API</a></li>
@@ -442,10 +516,8 @@
 
     <!-- SECTION HERO AVEC VIDÉO -->
     <section class="hero">
-        <!-- Remplacez demo.mp4 par le nom de votre vidéo -->
         <video autoplay loop muted playsinline class="hero-video">
             <source src="demo.mp4" type="video/mp4">
-            <!-- Image de fallback si la vidéo ne charge pas -->
             <img src="image-robot.jpg" alt="PackPulse ULTRA">
         </video>
         <div class="hero-overlay"></div>
@@ -479,7 +551,7 @@
         </div>
     </section>
 
-    <!-- SECTION 1 : MATÉRIEL (IMAGE ROBOT) -->
+    <!-- SECTION 1 : MATÉRIEL -->
     <section class="section" id="solution">
         <div class="container reveal">
             <div class="text-content">
@@ -492,13 +564,12 @@
                 </ul>
             </div>
             <div class="image-content">
-                <!-- Remplacez par le nom de votre image -->
                 <img src="image-robot.jpg" alt="Bras robotique collaboratif PackPulse ULTRA">
             </div>
         </div>
     </section>
 
-    <!-- SECTION 2 : LOGICIEL (IMAGE SOFTWARE) -->
+    <!-- SECTION 2 : LOGICIEL -->
     <section class="section" style="background-color: var(--gris-tres-clair);" id="logiciel">
         <div class="container reverse reveal">
             <div class="text-content">
@@ -511,7 +582,6 @@
                 </ul>
             </div>
             <div class="image-content">
-                <!-- Remplacez par le nom de votre image -->
                 <img src="image-software.jpg" alt="Interface logicielle PackPulse ULTRA">
             </div>
         </div>
@@ -536,7 +606,7 @@
         </div>
     </section>
 
-    <!-- SECTION 4 : IMAGE D'USINE (APPEL À L'ACTION) -->
+    <!-- SECTION 4 : IMAGE D'USINE -->
     <section class="section">
         <div class="container reveal">
             <div class="text-content">
@@ -545,7 +615,6 @@
                 <a href="#contact" class="btn-primary">Réserver une démonstration</a>
             </div>
             <div class="image-content">
-                <!-- Remplacez par le nom de votre image -->
                 <img src="image-usine.jpg" alt="Opérateurs avec le robot PackPulse ULTRA">
             </div>
         </div>
@@ -586,7 +655,7 @@
         <p style="margin-top: 10px; font-size: 0.8rem;">Mentions légales | Politique de confidentialité | Gestion des cookies</p>
     </footer>
 
-    <!-- SCRIPT POUR L'ANIMATION ET LE HEADER -->
+    <!-- SCRIPTS -->
     <script>
         // --- HEADER SCROLL EFFECT ---
         const header = document.getElementById('header');
@@ -596,6 +665,39 @@
             } else {
                 header.classList.remove('scrolled');
             }
+        });
+
+        // --- MENU BURGER MOBILE ---
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navMenu = document.getElementById('nav-menu');
+
+        mobileMenu.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            
+            // Animation du bouton burger (optionnel)
+            const spans = mobileMenu.querySelectorAll('span');
+            if(navMenu.classList.contains('active')) {
+                spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translate(6px, -6px)';
+                // On force le texte en bleu si le menu blanc est ouvert
+                document.querySelectorAll('nav a').forEach(a => a.style.color = 'var(--bleu)');
+            } else {
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            }
+        });
+
+        // Fermer le menu quand on clique sur un lien
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                const spans = mobileMenu.querySelectorAll('span');
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            });
         });
 
         // --- SCROLL REVEAL ANIMATION ---
@@ -614,8 +716,7 @@
         };
 
         window.addEventListener('scroll', revealOnScroll);
-        // Trigger once on load
-        revealOnScroll();
+        revealOnScroll(); // Trigger une fois au chargement
     </script>
 </body>
 </html>
