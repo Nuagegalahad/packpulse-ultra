@@ -40,6 +40,7 @@
         header {
             position: fixed;
             top: 0;
+            left: 0;
             width: 100%;
             padding: 20px 5%;
             display: flex;
@@ -59,6 +60,7 @@
         .logo img {
             height: 45px;
             transition: var(--transition);
+            display: block; /* Évite les espaces fantômes sous l'image */
         }
 
         header.scrolled .logo img {
@@ -66,14 +68,14 @@
         }
 
         /* --- NAVIGATION DESKTOP --- */
-        nav ul {
+        .nav-menu ul {
             display: flex;
             list-style: none;
             gap: 40px;
             align-items: center;
         }
 
-        nav a {
+        .nav-menu a {
             text-decoration: none;
             color: var(--blanc);
             font-weight: 500;
@@ -81,11 +83,11 @@
             transition: var(--transition);
         }
 
-        header.scrolled nav a {
+        header.scrolled .nav-menu a {
             color: var(--bleu);
         }
 
-        nav a:hover {
+        .nav-menu a:hover {
             color: var(--orange) !important;
         }
 
@@ -106,16 +108,19 @@
         /* --- MENU BURGER (MOBILE) --- */
         .menu-toggle {
             display: none;
-            cursor: pointer;
             flex-direction: column;
-            gap: 5px;
-            z-index: 1001;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1002; /* Au-dessus du menu ouvert */
+            padding: 5px;
         }
 
         .menu-toggle span {
-            width: 25px;
+            display: block;
+            width: 30px;
             height: 3px;
             background-color: var(--blanc);
+            border-radius: 2px;
             transition: var(--transition);
         }
 
@@ -123,10 +128,24 @@
             background-color: var(--bleu);
         }
 
+        /* Animation du burger en Croix (X) */
+        .menu-toggle.active span:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+            background-color: var(--bleu); /* Toujours bleu quand ouvert */
+        }
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .menu-toggle.active span:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+            background-color: var(--bleu);
+        }
+
         /* --- SECTION HERO (VIDÉO BACKGROUND) --- */
         .hero {
             position: relative;
             height: 100vh;
+            min-height: 600px;
             display: flex;
             align-items: center;
             padding: 0 5%;
@@ -403,6 +422,7 @@
             font-size: 1rem;
             outline: none;
             transition: var(--transition);
+            background-color: #fff;
         }
 
         .form-row input:focus, .form-row select:focus {
@@ -429,53 +449,63 @@
            ========================================= */
         
         @media (max-width: 992px) {
-            /* Header et Menu */
-            .menu-toggle { display: flex; }
+            /* Activation du Burger */
+            .menu-toggle { 
+                display: flex; 
+            }
             
-            nav ul {
+            /* Menu Mobile Plein Écran */
+            .nav-menu {
                 position: fixed;
                 top: 0;
                 right: -100%;
-                width: 70%;
+                width: 100%;
                 height: 100vh;
                 background-color: var(--blanc);
-                flex-direction: column;
+                display: flex;
                 justify-content: center;
                 align-items: center;
                 transition: right 0.4s ease;
-                box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+                z-index: 1001; /* Juste en dessous du bouton burger */
             }
 
-            nav ul.active {
+            .nav-menu.active {
                 right: 0;
             }
 
-            nav a {
-                color: var(--bleu);
-                font-size: 1.2rem;
+            .nav-menu ul {
+                flex-direction: column;
+                gap: 30px;
+                text-align: center;
             }
 
-            /* Si le menu est ouvert sur la page d'accueil (header transparent) */
-            header:not(.scrolled) nav a { color: var(--bleu); } 
-            
-            /* Sections */
+            .nav-menu a {
+                color: var(--bleu);
+                font-size: 1.4rem;
+            }
+
+            /* On s'assure que le bouton "Demander un audit" reste beau sur mobile */
+            .btn-nav {
+                display: inline-block;
+                margin-top: 10px;
+            }
+
+            /* Ajustements des sections */
             .container, .container.reverse {
                 flex-direction: column;
                 gap: 40px;
                 text-align: center;
             }
 
-            .text-content ul li {
-                padding-left: 0;
-            }
-            .text-content ul li::before {
-                display: none; /* On cache les flèches sur mobile pour centrer */
+            .text-content ul {
+                text-align: left;
+                display: inline-block; /* Pour que la liste reste alignée à gauche tout en étant centrée dans son conteneur */
             }
 
             .hero-content h1 { font-size: 3rem; }
-            
             .stats-container { grid-template-columns: repeat(2, 1fr); }
             .targets-grid { grid-template-columns: 1fr; }
+            .target-card { padding: 30px; }
         }
 
         @media (max-width: 600px) {
@@ -485,10 +515,13 @@
             .contact-container { padding: 30px; }
             
             .form-row { flex-direction: column; gap: 20px; }
-            
             .stats-container { grid-template-columns: 1fr; gap: 20px; }
             
             .btn-primary { width: 100%; text-align: center; }
+            
+            .text-content ul li {
+                padding-left: 25px; /* On garde les flèches sur petit mobile */
+            }
         }
     </style>
 </head>
@@ -496,15 +529,20 @@
 
     <!-- EN-TÊTE -->
     <header id="header">
-        <div class="logo">
+        <a href="#" class="logo">
+            <!-- ATTENTION : Vérifiez bien le nom exact de votre fichier image sur GitHub -->
             <img src="logo.png" alt="LogiPack SAS">
-        </div>
+        </a>
+        
+        <!-- Bouton Burger (Mobile) -->
         <div class="menu-toggle" id="mobile-menu">
             <span></span>
             <span></span>
             <span></span>
         </div>
-        <nav id="nav-menu">
+
+        <!-- Menu Navigation -->
+        <nav class="nav-menu" id="nav-menu">
             <ul>
                 <li><a href="#solution">La Solution</a></li>
                 <li><a href="#logiciel">Logiciel & API</a></li>
@@ -516,6 +554,7 @@
 
     <!-- SECTION HERO AVEC VIDÉO -->
     <section class="hero">
+        <!-- Assurez-vous que la vidéo s'appelle bien demo.mp4 -->
         <video autoplay loop muted playsinline class="hero-video">
             <source src="demo.mp4" type="video/mp4">
             <img src="image-robot.jpg" alt="PackPulse ULTRA">
@@ -667,36 +706,20 @@
             }
         });
 
-        // --- MENU BURGER MOBILE ---
+        // --- MENU BURGER MOBILE (CORRIGÉ) ---
         const mobileMenu = document.getElementById('mobile-menu');
         const navMenu = document.getElementById('nav-menu');
 
         mobileMenu.addEventListener('click', () => {
             navMenu.classList.toggle('active');
-            
-            // Animation du bouton burger (optionnel)
-            const spans = mobileMenu.querySelectorAll('span');
-            if(navMenu.classList.contains('active')) {
-                spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
-                spans[1].style.opacity = '0';
-                spans[2].style.transform = 'rotate(-45deg) translate(6px, -6px)';
-                // On force le texte en bleu si le menu blanc est ouvert
-                document.querySelectorAll('nav a').forEach(a => a.style.color = 'var(--bleu)');
-            } else {
-                spans[0].style.transform = 'none';
-                spans[1].style.opacity = '1';
-                spans[2].style.transform = 'none';
-            }
+            mobileMenu.classList.toggle('active');
         });
 
-        // Fermer le menu quand on clique sur un lien
-        document.querySelectorAll('nav a').forEach(link => {
+        // Fermer le menu quand on clique sur un lien (très important pour l'expérience mobile)
+        document.querySelectorAll('.nav-menu a').forEach(link => {
             link.addEventListener('click', () => {
                 navMenu.classList.remove('active');
-                const spans = mobileMenu.querySelectorAll('span');
-                spans[0].style.transform = 'none';
-                spans[1].style.opacity = '1';
-                spans[2].style.transform = 'none';
+                mobileMenu.classList.remove('active');
             });
         });
 
