@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogiPack SAS | PackPulse ULTRA</title>
+    <meta name="description" content="Découvrez PackPulse ULTRA : le cobot 3-en-1 (détection 3D, emballage, palettisation) pour les PME et ETI. Conformité PPWR, API FAO, ROI < 24 mois.">
+    
+    <style>
+        /* --- VARIABLES ET RESET --- */
+        :root {
+            --bleu: #1B365D;
+            --orange: #F58220;
+            --gris-tres-clair: #f8f9fa;
+            --texte-principal: #1a202c;
+            --texte-secondaire: #4a5568;
+            --blanc: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--texte-principal);
+            background-color: var(--blanc);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- EN-TÊTE (STICKY) --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition);
+            background-color: transparent;
+        }
+
+        header.scrolled {
+            background-color: var(--blanc);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            padding: 15px 5%;
+        }
+
+        .logo img {
+            height: 45px;
+            transition: var(--transition);
+        }
+
+        header.scrolled .logo img {
+            height: 35px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--blanc);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        header.scrolled nav a {
+            color: var(--bleu);
+        }
+
+        nav a:hover {
+            color: var(--orange) !important;
+        }
+
+        .btn-nav {
+            background-color: var(--orange);
+            color: var(--blanc) !important;
+            padding: 10px 24px;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-nav:hover {
+            background-color: #d97018;
+            transform: translateY(-2px);
+        }
+
+        /* --- SECTION HERO (VIDÉO BACKGROUND) --- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            z-index: -2;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(27, 54, 93, 0.9) 0%, rgba(27, 54, 93, 0.4) 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            color: var(--blanc);
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            font-weight: 800;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .hero-content h1 span {
+            color: var(--orange);
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            margin-bottom: 40px;
+            color: #e2e8f0;
+            font-weight: 300;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--orange);
+            color: var(--blanc);
+            padding: 16px 32px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background-color: #d97018;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(245, 130, 32, 0.3);
+        }
+
+        /* --- ANIMATIONS AU SCROLL --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- SECTION CHIFFRES --- */
+        .stats {
+            background-color: var(--gris-tres-clair);
+            padding: 60px 5%;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            color: var(--bleu);
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            font-weight: 800;
+        }
+
+        .stat-item p {
+            color: var(--texte-secondaire);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        /* --- SECTIONS ALTERNÉES (INSPIRATION VENTION) --- */
+        .section {
+            padding: 120px 5%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 80px;
+        }
+
+        .container.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .text-content {
+            flex: 1;
+        }
+
+        .text-content h2 {
+            font-size: 2.5rem;
+            color: var(--bleu);
+            margin-bottom: 20px;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+
+        .text-content p {
+            font-size: 1.1rem;
+            color: var(--texte-secondaire);
+            margin-bottom: 30px;
+        }
+
+        .text-content ul {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .text-content ul li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+            color: var(--texte-principal);
+        }
+
+        .text-content ul li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--orange);
+            font-weight: bold;
+        }
+
+        .image-content {
+            flex: 1;
+            position: relative;
+        }
+
+        .image-content img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            object-fit: cover;
+        }
+
+        /* --- SECTION CIBLES (PERSONAS) --- */
+        .targets-section {
+            background-color: var(--bleu);
+            color: var(--blanc);
+            padding: 100px 5%;
+        }
+
+        .targets-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: var(--blanc);
+        }
+
+        .targets-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .target-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .target-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .target-card h3 {
+            color: var(--orange);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .target-card p {
+            color: #cbd5e1;
+            font-size: 1rem;
+        }
+
+        /* --- SECTION FORMULAIRE (LEAD MAGNET) --- */
+        .contact-section {
+            padding: 120px 5%;
+            background-color: var(--gris-tres-clair);
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--blanc);
+            padding: 60px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .contact-container h2 {
+            color: var(--bleu);
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .contact-container p {
+            color: var(--texte-secondaire);
+            margin-bottom: 40px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            text-align: left;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row input, .form-row select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-row input:focus, .form-row select:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(245, 130, 32, 0.1);
+        }
+
+        .contact-form button {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #0d1f38;
+            color: #94a3b8;
+            text-align: center;
+            padding: 40px 5%;
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .container, .container.reverse {
+                flex-direction: column;
+                gap: 40px;
+            }
+            .hero-content h1 { font-size: 3rem; }
+            .stats-container { grid-template-columns: repeat(2, 1fr); }
+            .targets-grid { grid-template-columns: 1fr; }
+            nav ul { display: none; } /* Menu mobile simplifié */
+            header.scrolled nav ul { display: none; }
+        }
+        @media (max-width: 600px) {
+            .hero-content h1 { font-size: 2.2rem; }
+            .stats-container { grid-template-columns: 1fr; }
+            .form-row { flex-direction: column; gap: 20px; }
+            .contact-container { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- EN-TÊTE -->
+    <header id="header">
+        <div class="logo">
+            <img src="logo.png" alt="LogiPack SAS">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#solution">La Solution</a></li>
+                <li><a href="#logiciel">Logiciel & API</a></li>
+                <li><a href="#cibles">Cas d'usages</a></li>
+                <li><a href="#contact" class="btn-nav">Demander un audit</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- SECTION HERO AVEC VIDÉO -->
+    <section class="hero">
+        <!-- Remplacez demo.mp4 par le nom de votre vidéo -->
+        <video autoplay loop muted playsinline class="hero-video">
+            <source src="demo.mp4" type="video/mp4">
+            <!-- Image de fallback si la vidéo ne charge pas -->
+            <img src="image-robot.jpg" alt="PackPulse ULTRA">
+        </video>
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content reveal">
+            <h1>L'intégration <span>3-en-1</span> pour la fin de ligne.</h1>
+            <p>PackPulse ULTRA réunit la détection volumétrique 3D, l'emballage hybride et la palettisation dans une seule cellule collaborative. Conçu pour les PME et ETI.</p>
+            <a href="#contact" class="btn-primary">Calculer mon ROI</a>
+        </div>
+    </section>
+
+    <!-- CHIFFRES CLÉS -->
+    <section class="stats">
+        <div class="stats-container reveal">
+            <div class="stat-item">
+                <h3>&lt; 24 mois</h3>
+                <p>Retour sur Investissement</p>
+            </div>
+            <div class="stat-item">
+                <h3>100%</h3>
+                <p>Conforme PPWR 2030</p>
+            </div>
+            <div class="stat-item">
+                <h3>J+5</h3>
+                <p>Installation Plug & Play</p>
+            </div>
+            <div class="stat-item">
+                <h3>0</h3>
+                <p>Compétence robotique requise</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 1 : MATÉRIEL (IMAGE ROBOT) -->
+    <section class="section" id="solution">
+        <div class="container reveal">
+            <div class="text-content">
+                <h2>Une cellule collaborative, sans cage de sécurité.</h2>
+                <p>Oubliez les lignes lourdes et encombrantes. Le cobot PackPulse ULTRA travaille main dans la main avec vos opérateurs en toute sécurité (Industrie 5.0).</p>
+                <ul>
+                    <li><strong>Détection 3D intégrée :</strong> Scan du volume exact avant emballage.</li>
+                    <li><strong>Emballage hybride :</strong> Film plastique ou carton solide au choix.</li>
+                    <li><strong>Palettisation complète :</strong> Dépose précise sur palette euro.</li>
+                </ul>
+            </div>
+            <div class="image-content">
+                <!-- Remplacez par le nom de votre image -->
+                <img src="image-robot.jpg" alt="Bras robotique collaboratif PackPulse ULTRA">
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2 : LOGICIEL (IMAGE SOFTWARE) -->
+    <section class="section" style="background-color: var(--gris-tres-clair);" id="logiciel">
+        <div class="container reverse reveal">
+            <div class="text-content">
+                <h2>Une API ouverte. Zéro code.</h2>
+                <p>Contrôlez votre ligne de production à distance. Notre interface logicielle s'intègre nativement à votre système (WMS, ERP, FAO) sans nécessiter d'expertise en programmation.</p>
+                <ul>
+                    <li><strong>Extraction de données simplifiée :</strong> Suivez vos KPI en temps réel.</li>
+                    <li><strong>Maintenance prédictive :</strong> Détection des pannes en amont.</li>
+                    <li><strong>Compatibilité universelle :</strong> Connectez-vous à tout logiciel de gestion d'atelier.</li>
+                </ul>
+            </div>
+            <div class="image-content">
+                <!-- Remplacez par le nom de votre image -->
+                <img src="image-software.jpg" alt="Interface logicielle PackPulse ULTRA">
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3 : CIBLES -->
+    <section class="targets-section" id="cibles">
+        <h2 class="reveal">Conçu pour vos enjeux industriels</h2>
+        <div class="targets-grid reveal">
+            <div class="target-card">
+                <h3>PME & ETI</h3>
+                <p>Supprimez les TMS et le port de charges lourdes. Une machine compacte qui s'adapte à votre implantation existante et se rentabilise rapidement grâce aux aides (France 2030, CARSAT).</p>
+            </div>
+            <div class="target-card">
+                <h3>Entrepôts 3PL</h3>
+                <p>Gérez l'hétérogénéité de vos colis e-commerce. Respectez les quotas de vide PPWR sans ralentir vos cadences et absorbez les pics saisonniers sans dépendre de l'intérim.</p>
+            </div>
+            <div class="target-card">
+                <h3>Intégrateurs & BE</h3>
+                <p>Ne perdez plus de temps à assembler des pièces détachées. Proposez un sous-ensemble intelligent, certifié CE, prêt à être interfacé et piloté via notre API.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4 : IMAGE D'USINE (APPEL À L'ACTION) -->
+    <section class="section">
+        <div class="container reveal">
+            <div class="text-content">
+                <h2>Prêt à passer à l'Industrie 5.0 ?</h2>
+                <p>Rejoignez les entreprises qui ont choisi d'allier performance industrielle, bien-être des opérateurs et responsabilité environnementale.</p>
+                <a href="#contact" class="btn-primary">Réserver une démonstration</a>
+            </div>
+            <div class="image-content">
+                <!-- Remplacez par le nom de votre image -->
+                <img src="image-usine.jpg" alt="Opérateurs avec le robot PackPulse ULTRA">
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULAIRE DE CONTACT -->
+    <section class="contact-section" id="contact">
+        <div class="contact-container reveal">
+            <h2>Recevez votre Audit Gratuit</h2>
+            <p>Remplissez ce formulaire pour obtenir une simulation personnalisée de votre ROI et l'étude d'implantation de PackPulse ULTRA dans vos locaux.</p>
+            
+            <form class="contact-form">
+                <div class="form-row">
+                    <input type="text" placeholder="Nom & Prénom" required>
+                    <input type="text" placeholder="Entreprise" required>
+                </div>
+                <div class="form-row">
+                    <input type="email" placeholder="Email professionnel" required>
+                    <input type="tel" placeholder="Téléphone" required>
+                </div>
+                <div class="form-row">
+                    <select required>
+                        <option value="" disabled selected>Votre secteur d'activité...</option>
+                        <option value="agro">Agroalimentaire / Cosmétique</option>
+                        <option value="logistique">Logistique / E-commerce (3PL)</option>
+                        <option value="integr">Intégrateur / Bureau d'études</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Demander mon Audit Gratuit</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 LogiPack SAS. Tous droits réservés. | PackPulse ULTRA - Industrie 5.0.</p>
+        <p style="margin-top: 10px; font-size: 0.8rem;">Mentions légales | Politique de confidentialité | Gestion des cookies</p>
+    </footer>
+
+    <!-- SCRIPT POUR L'ANIMATION ET LE HEADER -->
+    <script>
+        // --- HEADER SCROLL EFFECT ---
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // --- SCROLL REVEAL ANIMATION ---
+        const reveals = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const elementVisible = 100;
+
+            reveals.forEach((reveal) => {
+                const elementTop = reveal.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        // Trigger once on load
+        revealOnScroll();
+    </script>
+</body>
+</html>
